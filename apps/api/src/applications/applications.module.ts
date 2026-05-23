@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ApplicationsService } from './applications.service';
 import { ApplicationsController } from './applications.controller';
-import { AppConfigModule } from '@app/config';
 import { DatabaseModule } from '@app/database';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
-  imports: [DatabaseModule],
+  imports: [DatabaseModule, AuthModule],
   providers: [ApplicationsService],
   controllers: [ApplicationsController]
 })
